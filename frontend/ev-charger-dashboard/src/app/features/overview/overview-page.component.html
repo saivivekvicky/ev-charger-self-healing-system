@@ -1,0 +1,18 @@
+<section class="overview-shell">
+  <app-metrics-grid [metrics]="metrics()" [state]="state()"></app-metrics-grid>
+
+  <section class="insights-grid">
+    <app-status-trend-chart [trend]="trend()" [state]="state()"></app-status-trend-chart>
+    <app-system-health-indicator
+      [score]="healthScore()"
+      [uptime]="systemUptime()"
+      [recoverySuccessRate]="recoverySuccessRate()"
+      [state]="state()"
+    ></app-system-health-indicator>
+  </section>
+
+  <section class="bottom-grid">
+    <app-charger-monitoring-table [chargers]="chargers()" [state]="state()"></app-charger-monitoring-table>
+    <app-recent-alerts-panel [alerts]="alerts()" [state]="state()"></app-recent-alerts-panel>
+  </section>
+</section>

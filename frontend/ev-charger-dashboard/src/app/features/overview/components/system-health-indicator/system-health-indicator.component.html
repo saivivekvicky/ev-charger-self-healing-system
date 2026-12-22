@@ -1,0 +1,24 @@
+<mat-card class="health-card">
+  <h3>System Health Indicator</h3>
+
+  @switch (state()) {
+    @case ('loading') {
+      <p class="muted">Calculating system health...</p>
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+    @case ('error') {
+      <p class="error">Health service unavailable.</p>
+    }
+    @case ('empty') {
+      <p class="muted">No health signals available.</p>
+    }
+    @default {
+      <div class="score">{{ score() }}%</div>
+      <mat-progress-bar mode="determinate" [value]="score()"></mat-progress-bar>
+      <div class="meta-row">
+        <p>Uptime: <strong>{{ uptime() }}</strong></p>
+        <p>Recovery Success: <strong>{{ recoverySuccessRate() }}</strong></p>
+      </div>
+    }
+  }
+</mat-card>

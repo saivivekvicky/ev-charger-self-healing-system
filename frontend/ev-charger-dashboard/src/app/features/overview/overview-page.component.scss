@@ -1,0 +1,23 @@
+.overview-shell {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 0.95rem;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.95rem;
+}
+
+@media (max-width: 1200px) {
+  .insights-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}

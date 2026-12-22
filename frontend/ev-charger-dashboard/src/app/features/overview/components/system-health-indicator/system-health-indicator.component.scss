@@ -1,0 +1,37 @@
+.health-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1rem;
+
+  h3 {
+    margin: 0 0 0.75rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+  }
+
+  .score {
+    font-size: 2rem;
+    color: #a7f3d0;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .meta-row {
+    margin-top: 0.75rem;
+
+    p {
+      margin: 0.25rem 0;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+    }
+  }
+
+  .muted {
+    color: var(--text-secondary);
+  }
+
+  .error {
+    color: #fecaca;
+  }
+}

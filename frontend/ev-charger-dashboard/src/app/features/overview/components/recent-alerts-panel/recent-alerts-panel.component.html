@@ -1,0 +1,34 @@
+<mat-card class="alerts-card">
+  <h3>Recent Alerts</h3>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div class="state-wrap">
+        <mat-progress-spinner mode="indeterminate" diameter="30"></mat-progress-spinner>
+      </div>
+    }
+    @case ('error') {
+      <p class="error">Alert feed unavailable.</p>
+    }
+    @case ('empty') {
+      <p class="muted">No new alerts.</p>
+    }
+    @default {
+      <div class="alerts-list">
+        @for (alert of alerts(); track alert.id) {
+          <article class="alert-item" [class.critical]="alert.severity === 'critical'">
+            <div class="alert-head">
+              <strong>{{ alert.chargerId }}</strong>
+              <span>{{ alert.timestamp }}</span>
+            </div>
+            <p>{{ alert.message }}</p>
+            <div class="severity">
+              <mat-icon>{{ alert.severity === 'critical' ? 'error' : 'warning' }}</mat-icon>
+              <span>{{ alert.severity | titlecase }}</span>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  }
+</mat-card>

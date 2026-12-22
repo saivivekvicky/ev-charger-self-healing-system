@@ -1,0 +1,70 @@
+.table-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+
+  .card-head {
+    padding: 1rem 1rem 0.6rem;
+
+    h3 {
+      margin: 0;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+  }
+
+  .table-wrap {
+    overflow: auto;
+  }
+
+  table {
+    width: 100%;
+    background: transparent;
+  }
+
+  th,
+  td {
+    color: var(--text-secondary);
+    border-bottom-color: rgba(148, 163, 184, 0.15);
+  }
+
+  th {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  mat-chip {
+    text-transform: capitalize;
+
+    &.healthy {
+      background: rgba(16, 185, 129, 0.2);
+      color: #a7f3d0;
+    }
+
+    &.warning,
+    &.recovering {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+    }
+
+    &.critical {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fecaca;
+    }
+  }
+
+  .state-wrap {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+  }
+
+  .state-text {
+    margin: 1rem;
+    color: var(--text-secondary);
+
+    &.error {
+      color: #fecaca;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+@switch (state()) {
+  @case ('loading') {
+    <mat-card class="state-card">
+      <mat-progress-spinner mode="indeterminate" diameter="36"></mat-progress-spinner>
+      <p>Loading dashboard metrics...</p>
+    </mat-card>
+  }
+  @case ('error') {
+    <mat-card class="state-card error">Unable to load metrics right now.</mat-card>
+  }
+  @case ('empty') {
+    <mat-card class="state-card">No metric data available.</mat-card>
+  }
+  @default {
+    <section class="metrics-grid">
+      @for (metric of metrics(); track metric.label) {
+        <mat-card class="metric-card" [class]="metric.tone">
+          <p class="label">{{ metric.label }}</p>
+          <h3>{{ metric.value }}</h3>
+          <span>{{ metric.trend }}</span>
+        </mat-card>
+      }
+    </section>
+  }
+}

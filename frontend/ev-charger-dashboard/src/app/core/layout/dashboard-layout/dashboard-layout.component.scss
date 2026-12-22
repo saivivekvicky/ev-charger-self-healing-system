@@ -1,0 +1,25 @@
+.layout-shell {
+  height: 100dvh;
+  background: var(--surface-base);
+}
+
+.shell-sidenav {
+  width: 270px;
+  border-right: none;
+}
+
+.page-content {
+  padding: 1.15rem;
+  height: calc(100dvh - 78px);
+  overflow: auto;
+}
+
+@media (max-width: 1200px) {
+  .shell-sidenav {
+    width: 256px;
+  }
+
+  .page-content {
+    padding: 1rem;
+  }
+}

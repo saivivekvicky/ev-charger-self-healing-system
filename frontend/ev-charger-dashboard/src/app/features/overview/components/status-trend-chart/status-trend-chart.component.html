@@ -1,0 +1,20 @@
+<mat-card class="chart-card">
+  <h3>Charger Fleet Status Trend</h3>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div class="state-wrap">
+        <mat-progress-spinner mode="indeterminate" diameter="32"></mat-progress-spinner>
+      </div>
+    }
+    @case ('error') {
+      <p class="error">Trend data could not be loaded.</p>
+    }
+    @case ('empty') {
+      <p class="muted">No trend records available.</p>
+    }
+    @default {
+      <div echarts [options]="options()" class="trend-chart"></div>
+    }
+  }
+</mat-card>

@@ -1,0 +1,68 @@
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.metric-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1rem;
+
+  .label {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+  }
+
+  h3 {
+    margin: 0.55rem 0 0.25rem;
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  span {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+  }
+
+  &.healthy {
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+
+  &.critical {
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+
+  &.recovering {
+    border-color: rgba(245, 158, 11, 0.4);
+  }
+}
+
+.state-card {
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+
+  &.error {
+    color: #fecaca;
+    border-color: rgba(239, 68, 68, 0.5);
+  }
+}
+
+@media (max-width: 1400px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,20 @@
+<mat-sidenav-container class="layout-shell">
+  <mat-sidenav
+    #sidenav
+    [mode]="isTablet() ? 'over' : 'side'"
+    [opened]="!isTablet()"
+    [fixedInViewport]="isTablet()"
+    [fixedTopGap]="0"
+    [autoFocus]="false"
+    class="shell-sidenav"
+  >
+    <app-sidebar [compact]="compactSidebar()"></app-sidebar>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-topbar [title]="pageTitle()" [mobile]="isTablet()" (toggleSidebar)="openSidebar()"></app-topbar>
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

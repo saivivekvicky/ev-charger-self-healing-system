@@ -1,0 +1,25 @@
+<header class="topbar">
+  <div class="title-wrap">
+    @if (mobile()) {
+      <button mat-icon-button type="button" (click)="toggleSidebar.emit()" aria-label="Open menu">
+        <mat-icon>menu</mat-icon>
+      </button>
+    }
+    <div>
+      <h2>{{ title() }}</h2>
+      <p>AI-Based EV Charger Self-Healing System</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <mat-chip-set>
+      <mat-chip>System Uptime: 99.94%</mat-chip>
+    </mat-chip-set>
+    <button mat-icon-button type="button" aria-label="Notifications">
+      <mat-icon>notifications</mat-icon>
+    </button>
+    <button mat-icon-button type="button" aria-label="Profile">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+  </div>
+</header>

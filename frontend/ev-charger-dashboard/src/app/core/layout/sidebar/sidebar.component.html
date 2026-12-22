@@ -1,0 +1,27 @@
+<aside class="sidebar" [class.compact]="compact()">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    @if (!compact()) {
+      <div class="brand-copy">
+        <h1>EV GridOps AI</h1>
+        <p>Self-Healing Console</p>
+      </div>
+    }
+  </div>
+
+  <nav>
+    @for (item of navItems; track item.path) {
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.path === '/overview' }"
+        class="menu-link"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+        @if (!compact()) {
+          <span>{{ item.label }}</span>
+        }
+      </a>
+    }
+  </nav>
+</aside>

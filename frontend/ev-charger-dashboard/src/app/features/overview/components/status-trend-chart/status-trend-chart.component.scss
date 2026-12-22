@@ -1,0 +1,31 @@
+.chart-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1rem;
+
+  h3 {
+    margin: 0 0 0.75rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+  }
+
+  .trend-chart {
+    width: 100%;
+    height: 300px;
+  }
+
+  .state-wrap {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+  }
+
+  .muted {
+    color: var(--text-secondary);
+  }
+
+  .error {
+    color: #fecaca;
+  }
+}
